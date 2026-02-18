@@ -107,48 +107,65 @@ const Overview = () => {
                     </div>
                 </div>
 
-                {/* Pie Chart / Alerts */}
-                <div className="glass-panel p-6 rounded-xl flex flex-col">
-                    <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-                        <AlertTriangle className="w-5 h-5 text-cyber-red" />
-                        Severity Distribution
-                    </h3>
-                    <div className="h-[200px] w-full relative">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <PieChart>
-                                <Pie
-                                    data={pieData}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={60}
-                                    outerRadius={80}
-                                    fill="#8884d8"
-                                    paddingAngle={5}
-                                    dataKey="value"
-                                >
-                                    {pieData.map((_, index) => (
-                                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                                    ))}
-                                </Pie>
-                                <Tooltip contentStyle={{ backgroundColor: '#0a0a1f', border: 'none' }} />
-                            </PieChart>
-                        </ResponsiveContainer>
-                        <div className="absolute inset-0 flex items-center justify-center flex-col pointer-events-none">
-                            <span className="text-3xl font-bold text-white">295</span>
-                            <span className="text-xs text-gray-500">Total Alerts</span>
+                {/* Right Column: Risk & Compliance & Feed */}
+                <div className="space-y-6">
+                    {/* Pie Chart / Alerts */}
+                    <div className="glass-panel p-6 rounded-xl flex flex-col">
+                        <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+                            <AlertTriangle className="w-5 h-5 text-cyber-red" />
+                            Severity Distribution
+                        </h3>
+                        <div className="h-[200px] w-full relative">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <Pie
+                                        data={pieData}
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={60}
+                                        outerRadius={80}
+                                        fill="#8884d8"
+                                        paddingAngle={5}
+                                        dataKey="value"
+                                    >
+                                        {pieData.map((_, index) => (
+                                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                        ))}
+                                    </Pie>
+                                    <Tooltip contentStyle={{ backgroundColor: '#0a0a1f', border: 'none' }} />
+                                </PieChart>
+                            </ResponsiveContainer>
+                            <div className="absolute inset-0 flex items-center justify-center flex-col pointer-events-none">
+                                <span className="text-3xl font-bold text-white">295</span>
+                                <span className="text-xs text-gray-500">Total Alerts</span>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 space-y-3">
+                            {pieData.map((item, index) => (
+                                <div key={item.name} className="flex justify-between items-center text-sm">
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index] }}></div>
+                                        <span className="text-gray-300">{item.name}</span>
+                                    </div>
+                                    <span className="font-bold">{item.value}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
-                    <div className="mt-6 space-y-3">
-                        {pieData.map((item, index) => (
-                            <div key={item.name} className="flex justify-between items-center text-sm">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLORS[index] }}></div>
-                                    <span className="text-gray-300">{item.name}</span>
-                                </div>
-                                <span className="font-bold">{item.value}</span>
+                    {/* Live Threat Feed */}
+                    <div className="glass-panel p-6 rounded-xl h-[400px] overflow-hidden flex flex-col">
+                        <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                            <ShieldAlert className="text-cyber-red" /> Live Threat Feed
+                        </h3>
+                        <div className="flex-1 overflow-hidden relative">
+                            <div className="absolute inset-0 overflow-y-auto space-y-3 pr-2 scrollbar-thin">
+                                {[...Array(10)].map((_, i) => (
+                                    <MockThreatItem key={i} index={i} />
+                                ))}
                             </div>
-                        ))}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -242,5 +259,21 @@ const FindingRow = ({ severity, resource, issue, age }: FindingRowProps) => {
         </tr>
     );
 }
+
+const MockThreatItem = ({ index }: { index: number }) => (
+    <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/10 hover:border-cyber-red/50 transition-colors">
+        <div className="flex items-center gap-3">
+            <ShieldAlert className="w-4 h-4 text-cyber-red" />
+            <div>
+                <div className="text-sm font-bold text-white">SQL Injection Attempt</div>
+                <div className="text-xs text-gray-500">192.168.1.{100 + index}</div>
+            </div>
+        </div>
+        <div className="text-right">
+            <div className="text-xs font-mono text-cyber-red">BLOCKED</div>
+            <div className="text-[10px] text-gray-600">Now</div>
+        </div>
+    </div>
+);
 
 export default Overview;

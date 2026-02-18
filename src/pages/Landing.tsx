@@ -1,11 +1,13 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, animate, useScroll, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { Shield, Server, Zap, Globe, Lock, Cpu, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Electric3D from '../components/Electric3D';
+import ArchitectureGraph from '../components/ArchitectureGraph';
 
 const Landing = () => {
     const navigate = useNavigate();
+    const { scrollYProgress } = useScroll();
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -21,6 +23,12 @@ const Landing = () => {
 
     return (
         <div className="min-h-screen bg-cyber-black text-white overflow-hidden relative selection:bg-cyber-blue selection:text-cyber-black">
+
+            {/* Scroll Progress Bar */}
+            <motion.div
+                className="fixed top-0 left-0 right-0 h-1 bg-cyber-blue origin-left z-50"
+                style={{ scaleX: scrollYProgress }}
+            />
 
             {/* Background Grid Pattern */}
             {/* 3D Electric Background */}
@@ -46,23 +54,33 @@ const Landing = () => {
                     initial={{ y: -50, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.2, duration: 0.8 }}
-                    className="text-7xl md:text-9xl font-bold mb-4 font-mono tracking-tighter"
+                    className="text-7xl md:text-9xl font-bold mb-4 font-mono tracking-tighter relative inline-block"
                 >
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyber-blue via-white to-cyber-purple text-glow">
+                    <span
+                        className="text-transparent bg-clip-text bg-gradient-to-r from-cyber-blue via-white to-cyber-purple text-glow glitch"
+                        data-text="KAVACH"
+                    >
                         KAVACH
                     </span>
                 </motion.h1>
 
-                <motion.p
+                <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.6, duration: 0.8 }}
                     className="text-xl md:text-2xl text-gray-400 max-w-3xl mb-12 font-light"
                 >
-                    AI-Powered Indigenous Multi-Cloud Security Posture Management Platform.
+                    <TypewriterText text="AI-Powered Indigenous Cloud Security Platform." />
                     <br />
-                    <span className="text-cyber-blue font-bold">Detect. Prioritize. Remediate.</span>
-                </motion.p>
+                    <motion.span
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 2, duration: 0.5 }}
+                        className="text-cyber-blue font-bold"
+                    >
+                        Detect. Prioritize. Remediate.
+                    </motion.span>
+                </motion.div>
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -89,7 +107,9 @@ const Landing = () => {
                     className="w-full max-w-5xl glass-panel p-6 rounded-xl flex justify-around items-center"
                 >
                     <div className="text-center">
-                        <p className="text-3xl font-bold text-cyber-blue">2,000+</p>
+                        <p className="text-3xl font-bold text-cyber-blue flex justify-center items-center gap-1">
+                            <AnimatedCounter from={0} to={2458} />+
+                        </p>
                         <p className="text-xs text-gray-400 uppercase tracking-widest">Weekly Attacks Blocked</p>
                     </div>
                     <div className="w-px h-10 bg-gray-700"></div>
@@ -134,9 +154,18 @@ const Landing = () => {
                             className="bg-cyber-dark/50 p-8 rounded-2xl border border-cyber-red/20 relative overflow-hidden"
                         >
                             <div className="absolute inset-0 bg-cyber-red/5 animate-pulse"></div>
+                            {/* Scanning Laser Line */}
+                            <motion.div
+                                animate={{ top: ['0%', '100%', '0%'] }}
+                                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                                className="absolute left-0 w-full h-1 bg-cyber-red shadow-[0_0_15px_#ff2a6d] z-20 opacity-50"
+                            />
+
                             <div className="space-y-4 relative z-10">
-                                <div className="bg-black/60 p-4 rounded border-l-4 border-cyber-red flex justify-between items-center">
-                                    <span className="text-cyber-red font-mono font-bold">CRITICAL ALERT</span>
+                                <div className="bg-black/60 p-4 rounded border-l-4 border-cyber-red flex justify-between items-center transform transition-all hover:scale-105 hover:bg-black/80 cursor-pointer">
+                                    <span className="text-cyber-red font-mono font-bold flex items-center gap-2">
+                                        <ShieldAlert className="w-4 h-4 animate-pulse" /> CRITICAL ALERT
+                                    </span>
                                     <span className="text-gray-500 text-sm">2m ago</span>
                                 </div>
                                 <div className="bg-black/60 p-4 rounded border-l-4 border-cyber-red flex justify-between items-center opacity-80">
@@ -191,8 +220,29 @@ const Landing = () => {
                 </div>
             </section>
 
+            {/* Architecture Graph Section */}
+            <section className="py-24 bg-cyber-black relative z-10 overflow-hidden">
+                <div className="container mx-auto px-6 relative">
+                    <div className="text-center mb-16">
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-4xl font-bold mb-4"
+                        >
+                            The <span className="text-cyber-blue">Neural Defense</span> Core
+                        </motion.h2>
+                        <p className="text-gray-400 max-w-2xl mx-auto">
+                            Ingesting millions of signals across your hybrid cloud estate to predict, prevent, and protect in real-time.
+                        </p>
+                    </div>
+
+                    <ArchitectureGraph />
+                </div>
+            </section>
+
             {/* Features Section */}
-            <section className="py-20 bg-cyber-black relative z-10">
+            <section className="py-20 bg-cyber-dark relative z-10">
                 <div className="container mx-auto px-6">
                     <motion.h2
                         initial={{ opacity: 0, x: -50 }}
@@ -307,21 +357,34 @@ const Landing = () => {
 
 // ... Sub-components ...
 
-const PipelineStep = ({ number, title, desc, icon }: any) => (
-    <motion.div
-        whileHover={{ y: -10 }}
-        className="glass-panel p-8 rounded-xl relative z-10 bg-cyber-black"
-    >
-        <div className="w-16 h-16 bg-cyber-blue/10 rounded-full flex items-center justify-center mx-auto mb-6 text-cyber-blue border border-cyber-blue/30">
-            {icon}
-        </div>
-        <div className="absolute top-4 right-4 text-5xl font-bold text-gray-800 opacity-50 font-mono pointer-events-none">
-            {number}
-        </div>
-        <h3 className="text-xl font-bold mb-2">{title}</h3>
-        <p className="text-gray-400 text-sm">{desc}</p>
-    </motion.div>
-);
+const PipelineStep = ({ number, title, desc, icon }: any) => {
+    return (
+        <SpotlightCard className="h-full">
+            <div className="relative z-10">
+                <div className="w-16 h-16 bg-cyber-blue/10 rounded-full flex items-center justify-center mx-auto mb-6 text-cyber-blue border border-cyber-blue/30 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                    {icon}
+                </div>
+                <div className="absolute top-4 right-4 text-5xl font-bold text-gray-800 opacity-50 font-mono pointer-events-none">
+                    {number}
+                </div>
+                <h3 className="text-xl font-bold mb-2">{title}</h3>
+                <p className="text-gray-400 text-sm">{desc}</p>
+            </div>
+        </SpotlightCard>
+    );
+};
+
+const FeatureCard = ({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) => {
+    return (
+        <SpotlightCard className="h-full">
+            <div className="bg-cyber-gray/50 p-4 rounded-lg inline-block mb-4 group-hover:scale-110 transition-transform duration-300 border border-white/5">
+                {icon}
+            </div>
+            <h3 className="text-xl font-bold mb-3 group-hover:text-cyber-blue transition-colors">{title}</h3>
+            <p className="text-gray-400 leading-relaxed">{desc}</p>
+        </SpotlightCard>
+    );
+};
 
 const TestimonialCard = ({ quote, author }: any) => (
     <div className="glass-panel p-6 rounded-xl border border-cyber-gray hover:border-cyber-blue/30 transition-colors text-left">
@@ -355,20 +418,81 @@ const TeamMember = ({ name, role, expertise }: { name: string, role: string, exp
     </motion.div>
 );
 
-const FeatureCard = ({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) => (
-    <motion.div
-        variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0 }
-        }}
-        className="glass-panel p-8 rounded-xl hover:border-cyber-blue/50 transition-colors group cursor-default"
-    >
-        <div className="bg-cyber-gray/50 p-4 rounded-lg inline-block mb-4 group-hover:scale-110 transition-transform duration-300">
-            {icon}
+function SpotlightCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
+
+    function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
+        const { left, top } = currentTarget.getBoundingClientRect();
+        mouseX.set(clientX - left);
+        mouseY.set(clientY - top);
+    }
+
+    return (
+        <div
+            className={`group relative border border-cyber-blue/20 bg-cyber-dark/80 overflow-hidden rounded-xl px-8 py-8 shadow-2xl ${className}`}
+            onMouseMove={handleMouseMove}
+        >
+            <motion.div
+                className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
+                style={{
+                    background: useMotionTemplate`
+            radial-gradient(
+              650px circle at ${mouseX}px ${mouseY}px,
+              rgba(0, 240, 255, 0.15),
+              transparent 80%
+            )
+          `,
+                }}
+            />
+            {children}
         </div>
-        <h3 className="text-xl font-bold mb-3 group-hover:text-cyber-blue transition-colors">{title}</h3>
-        <p className="text-gray-400 leading-relaxed">{desc}</p>
-    </motion.div>
-);
+    );
+}
+
+const TypewriterText = ({ text }: { text: string }) => {
+    const [displayedText, setDisplayedText] = React.useState('');
+
+    React.useEffect(() => {
+        let index = 0;
+        const interval = setInterval(() => {
+            setDisplayedText((prev) => prev + text.charAt(index));
+            index++;
+            if (index === text.length) clearInterval(interval);
+        }, 50);
+        return () => clearInterval(interval);
+    }, [text]);
+
+    return (
+        <span className="font-mono">
+            {displayedText}
+            <motion.span
+                animate={{ opacity: [0, 1, 0] }}
+                transition={{ repeat: Infinity, duration: 0.8 }}
+                className="inline-block w-2 h-5 bg-cyber-blue ml-1 align-middle"
+            />
+        </span>
+    );
+};
+
+const AnimatedCounter = ({ from, to }: { from: number, to: number }) => {
+    const nodeRef = React.useRef<HTMLSpanElement>(null);
+
+    React.useEffect(() => {
+        const node = nodeRef.current;
+        if (!node) return;
+
+        const controls = animate(from, to, {
+            duration: 2,
+            onUpdate(value: number) {
+                node.textContent = value.toFixed(0);
+            }
+        });
+
+        return () => controls.stop();
+    }, [from, to]);
+
+    return <span ref={nodeRef} />;
+};
 
 export default Landing;

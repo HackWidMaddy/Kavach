@@ -1,7 +1,8 @@
 import React from 'react';
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Network, ShieldCheck, Settings, Bell, Search, User } from 'lucide-react';
+import { LayoutDashboard, Network, ShieldCheck, Settings, Bell, Search, User, Server } from 'lucide-react';
 import { motion } from 'framer-motion';
+import ChatWidget from '../components/ChatWidget';
 
 const DashboardLayout = () => {
     const location = useLocation();
@@ -18,6 +19,7 @@ const DashboardLayout = () => {
 
                 <nav className="flex-1 py-6 px-3 space-y-2">
                     <NavItem to="/dashboard" icon={<LayoutDashboard />} label="Overview" end />
+                    <NavItem to="/dashboard/inventory" icon={<Server />} label="Inventory" />
                     <NavItem to="/dashboard/graph" icon={<Network />} label="Attack Graph" />
                     <NavItem to="/dashboard/compliance" icon={<ShieldCheck />} label="Compliance" />
                     <NavItem to="/dashboard/settings" icon={<Settings />} label="Settings" />
@@ -69,6 +71,7 @@ const DashboardLayout = () => {
 
                 <main className="flex-1 overflow-auto p-6 relative z-0">
                     <Outlet />
+                    <ChatWidget />
                 </main>
             </div>
         </div>
