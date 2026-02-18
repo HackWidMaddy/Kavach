@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-black: #020205;
+  --color-cyber-dark: #0a0a12;
+  --color-cyber-gray: #1a1a2e;
+  --color-cyber-blue: #00f0ff;
+  --color-cyber-purple: #9d00ff;
+  --color-cyber-red: #ff2a6d;
+  --color-cyber-green: #05d5fa;
+  /* slightly more cyan-green for unity */
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cyber-black);
+    color: #e0e0e0;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight;
+    font-family: 'Oxanium', sans-serif;
+  }
+}
+
+@layer components {
+  .cyber-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply bg-cyber-dark/60 backdrop-blur-xl border border-cyber-blue/20 shadow-[0_0_15px_-5px_var(--color-cyber-blue)];
+  }
+
+  .cyber-button {
+    @apply relative overflow-hidden px-6 py-3 font-bold text-cyber-black bg-cyber-blue hover:bg-white transition-all duration-300;
+    font-family: 'Oxanium', sans-serif;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  }
+
+  .cyber-button-outline {
+    @apply relative px-6 py-3 font-bold text-cyber-blue border border-cyber-blue hover:bg-cyber-blue/10 transition-all duration-300;
+    font-family: 'Oxanium', sans-serif;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3), inset 0 0 5px rgba(0, 240, 255, 0.1);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-blue);
+}
